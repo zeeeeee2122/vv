@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For My Favorite Person 🌷</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: radial-gradient(circle, #1a1a1a 0%, #000000 100%);
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+            text-align: center;
+            color: #ff4d6d;
+            touch-action: manipulation;
+        }
+
+        .container {
+            position: relative;
+            z-index: 8;
+            width: 90%;
+        }
+
+        .envelope-wrapper {
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .envelope {
+            width: 200px;
+            height: 140px;
+            background-color: #ff4d6d;
+            position: relative;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 25px rgba(255, 77, 109, 0.5);
+            border-radius: 5px;
+        }
+
+        .envelope::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            z-index: 2;
+            border-left: 100px solid transparent;
+            border-right: 100px solid transparent;
+            border-top: 90px solid #ff8fa3;
+            transform-origin: top;
+        }
+
+        .heart-seal {
+            position: absolute;
+            z-index: 3;
+            font-size: 45px;
+            filter: drop-shadow(0 0 10px rgba(0,0,0,0.3));
+        }
+
+        #valentine-card {
+            display: none;
+            background: #1a1a1a;
+            padding: 25px;
+            border-radius: 30px;
+            border: 2px solid #ff4d6d;
+            box-shadow: 0 0 40px rgba(255, 77, 109, 0.4);
+            max-width: 400px;
+            margin: 0 auto;
+            animation: fadeIn 1s;
+        }
+
+        h1 {
+            font-family: 'Milkyway DEMO', cursive;
+            color: #ff4d6d;
+            font-size: 1.5rem;
+            text-shadow: 0 0 10px rgba(255, 77, 109, 0.5);
+        }
+
+        .threat-text {
+            font-size: 0.85rem;
+            color: #ff8fa3;
+            font-style: italic;
+        }
+
+        .buttons {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            position: relative;
+            height: 60px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.1s;
+            touch-action: none;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 0 15px rgba(255, 77, 109, 0.6);
+        }
+
+        #noBtn {
+            background-color: #333;
+            color: #ff8fa3;
+            border: 1px solid #ff4d6d;
+            z-index: 999;
+        }
+
+        #success-screen {
+            display: none;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .gif-container img {
+            width: 220px;
+            border-radius: 20px;
+            border: 2px solid #ff4d6d;
+        }
+
+        .message {
+            color: #ff8fa3;
+            font-size: 0.9rem;
+            margin-top: 15px;
+            line-height: 1.4;
+        }
+
+        .decor {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes popIn { from { transform: scale(0); } to { transform: scale(1); } }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="envelope-section" class="envelope-wrapper" onclick="openEnvelope()">
+            <div class="envelope"><div class="heart-seal">💌</div></div>
+            <p style="color: #ff8fa3; font-weight: bold; margin-top: 20px;">Isko Kholoooo Jeeee Cuduuuuu ...</p>
+        </div>
+
+        <div id="valentine-card">
+            <h1>WILLLL YOUUU BEEEE MYYY VALENTINEEE CHIKUUU BABYYYYYYY?</h1>
+            <p class="threat-text">Say yes or I'll be under your bed and ill bite you and drink your blood... 🧛🧛🧛</p>
+            <div class="gif-container">
+                <img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExbzh4YXo0czkya29ncHI5MDQ4eDl5NGJlMHlrYnRuYWt0NDV4bjFudCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/aZ4sQUpybai5y/giphy.gif">
+            </div>
+            <div class="buttons">
+                <button id="yesBtn" onclick="showSuccess()">YES!</button>
+                <button id="noBtn" onmouseover="moveButton()" ontouchstart="moveButton()">No</button>
+            </div>
+        </div>
+
+        <div id="success-screen">
+            <div class="gif-container">
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYm94bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/MDJ9IbxxvDUQM/giphy.gif">
+            </div>
+            <div class="message">
+                YAYAYAYAYYYAYYAYAYAYAYAYAYAYYAYAYAYA LESSSS GOOOOOOOO!<br>
+                KNEWWW YOUU WOULDD SAYYYY YESSS HEHHEHEHEHEHEHEEHEHEH!<br>
+                🌷 <span style="color:#fff">TYSMMMMMMMM FOR BEING MY VALENTINEEE BABYYY JEEEEEE </span> 🌷<br>
+                🌷 <span style="color:#fff">I LOVEEEEEEEEEEEEE YOUUUUUUUUUUUU SOOOOOOOOOO MUCHHHHHHHHHHHHHH</span> 🌷<br>
+                🌷 <span style="color:#fff"> MWAHHHHHHHHHHHHHHHHHHHHHHHHHH </span> 🌷<br>
+                🌷 <span style="color:#fff">😙😙😚😚😚😚😋😋😋💗💗💗💗🌷🌷🌷🌷🌷</span> 🌷
+            </div>
+        </div>
+    </div>
+
+    <audio id="romanticMusic" loop><source src="https://www.myinstants.com/media/sounds/titanic-flute.mp3" type="audio/mpeg"></audio>
+    <audio id="kissSound"><source src="https://www.myinstants.com/media/sounds/kiss-sound-effect.mp3" type="audio/mpeg"></audio>
+
+    <script>
+        function openEnvelope() {
+            document.getElementById('envelope-section').style.display = 'none';
+            document.getElementById('valentine-card').style.display = 'block';
+            document.getElementById('romanticMusic').play().catch(e => {});
+            setInterval(createHeart, 600);
+        }
+
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            const padding = 60;
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth - padding) + padding/2;
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight - padding) + padding/2;
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function showSuccess() {
+            document.getElementById('valentine-card').style.display = 'none';
+            document.getElementById('success-screen').style.display = 'block';
+            document.getElementById('kissSound').play();
+            for(let i=0; i<50; i++) setTimeout(createHeart, i * 60);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = ['❤️', '💖', '🌷', '✨'][Math.floor(Math.random() * 4)];
+            heart.className = 'decor';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '100vh';
+            heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            heart.style.transition = `transform ${Math.random() * 2 + 3}s linear, opacity 2s`;
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.style.transform = 'translateY(-110vh) rotate(360deg)'; heart.style.opacity = '0'; }, 100);
+            setTimeout(() => heart.remove(), 5000);
+        }
+    </script>
+</body>
+</html>
